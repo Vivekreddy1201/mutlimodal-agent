@@ -3,10 +3,10 @@
 AetherAgent is an autonomous decision-making application built with a FastAPI backend and a clean, responsive vanilla JS frontend. It accepts multiple input formats simultaneously (Text, Images, PDFs, Audio), extracts content, identifies the user's intent, and executes a planned sequence of tools to perform the desired task.
 
 ## Live Public Deployment
-The application is live and accessible via Serveo at:
-👉 **[https://e5534b45a07796b5-223-228-127-99.serveousercontent.com](https://e5534b45a07796b5-223-228-127-99.serveousercontent.com)**
+The application is live and accessible on Render at:
+👉 **[https://aetheragent-engine.onrender.com](https://aetheragent-engine.onrender.com)**
 
-*(Note: The server runs as a background process and utilizes a secure HTTPS tunnel to serve requests publicly.)*
+*(Note: Hosted as a secure Docker container on Render.)*
 
 ---
 
