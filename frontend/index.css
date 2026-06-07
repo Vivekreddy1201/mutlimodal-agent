@@ -1,0 +1,913 @@
+/* CSS Design System for AetherAgent */
+
+:root {
+    /* Harmony Palette: Dark Slate, Royal Purple, Neon Cyan, Emerald Green, and Amber Orange */
+    --hue-primary: 260;
+    --hue-secondary: 190;
+    --hue-success: 145;
+    --hue-warning: 35;
+    --hue-danger: 0;
+
+    /* Dark Mode Defaults */
+    --bg-app: hsl(220, 25%, 7%);
+    --bg-card: hsla(220, 25%, 12%, 0.65);
+    --bg-card-hover: hsla(220, 25%, 15%, 0.85);
+    --bg-chat-user: hsl(var(--hue-primary), 50%, 20%);
+    --bg-chat-agent: hsl(220, 20%, 12%);
+    --border-color: hsla(220, 25%, 20%, 0.5);
+    
+    --text-primary: hsl(0, 0%, 95%);
+    --text-secondary: hsl(220, 10%, 75%);
+    --text-muted: hsl(220, 10%, 55%);
+    
+    --color-accent: hsl(var(--hue-primary), 85%, 65%);
+    --color-accent-glow: hsla(var(--hue-primary), 85%, 65%, 0.15);
+    --color-secondary: hsl(var(--hue-secondary), 90%, 55%);
+    --color-success: hsl(var(--hue-success), 80%, 50%);
+    --color-warning: hsl(var(--hue-warning), 90%, 55%);
+    --color-danger: hsl(var(--hue-danger), 85%, 60%);
+    
+    --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --backdrop-blur: blur(12px);
+    
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+.light-theme {
+    /* Light Mode Palette overrides */
+    --bg-app: hsl(220, 30%, 95%);
+    --bg-card: hsla(0, 0%, 100%, 0.75);
+    --bg-card-hover: hsla(0, 0%, 100%, 0.9);
+    --bg-chat-user: hsl(var(--hue-primary), 60%, 93%);
+    --bg-chat-agent: hsl(0, 0%, 100%);
+    --border-color: hsla(220, 20%, 85%, 0.5);
+    
+    --text-primary: hsl(220, 25%, 12%);
+    --text-secondary: hsl(220, 15%, 35%);
+    --text-muted: hsl(220, 10%, 55%);
+    
+    --color-accent: hsl(var(--hue-primary), 75%, 55%);
+    --color-accent-glow: hsla(var(--hue-primary), 75%, 55%, 0.1);
+    --color-secondary: hsl(var(--hue-secondary), 75%, 45%);
+    --color-success: hsl(var(--hue-success), 75%, 40%);
+    --color-warning: hsl(var(--hue-warning), 80%, 45%);
+    
+    --shadow-premium: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+}
+
+/* Base resets & layouts */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    height: 100vh;
+    overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Chat Main Panel (Left) */
+.chat-container {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-right: 1px solid var(--border-color);
+    position: relative;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-card);
+    backdrop-filter: var(--backdrop-blur);
+    z-index: 10;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    font-size: 1.75rem;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rotatePulse 4s infinite linear;
+}
+
+.logo-text h1 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo-text span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.icon-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.6rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-btn:hover {
+    background: var(--color-accent-glow);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    transform: scale(1.05);
+}
+
+/* Chat Message Feed */
+.chat-feed {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background: radial-gradient(circle at 10% 20%, hsla(var(--hue-primary), 15%, 5%, 0.15) 0%, transparent 90%);
+}
+
+.message {
+    display: flex;
+    gap: 1rem;
+    max-width: 80%;
+    animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.message.user-msg {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message.agent-msg {
+    align-self: flex-start;
+}
+
+.message.system-msg {
+    align-self: center;
+    max-width: 70%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: var(--backdrop-blur);
+    box-shadow: var(--shadow-premium);
+}
+
+.msg-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.user-msg .msg-avatar {
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+}
+
+.msg-content {
+    background: var(--bg-chat-agent);
+    border: 1px solid var(--border-color);
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+    line-height: 1.5;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.user-msg .msg-content {
+    background: var(--bg-chat-user);
+    border-color: transparent;
+    border-radius: 16px;
+    border-top-right-radius: 4px;
+    color: var(--text-primary);
+}
+
+.msg-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    width: 100%;
+}
+
+.feature-item {
+    background: var(--border-color);
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+
+.feature-item:hover {
+    background: var(--color-accent-glow);
+    color: var(--color-accent);
+}
+
+/* Chat Controls Footer */
+.chat-controls {
+    padding: 1.5rem 2rem;
+    background: var(--bg-card);
+    backdrop-filter: var(--backdrop-blur);
+    border-top: 1px solid var(--border-color);
+}
+
+.chat-form-container {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.input-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 0.5rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent-glow);
+}
+
+.file-upload-label {
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.file-upload-label:hover {
+    color: var(--color-accent);
+    transform: scale(1.1);
+}
+
+.hidden-input {
+    display: none;
+}
+
+.chat-form-container textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 0.6rem 0.5rem;
+    resize: none;
+    max-height: 120px;
+    line-height: 1.4;
+}
+
+.send-btn {
+    background: var(--color-accent);
+    border: none;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 10px var(--color-accent-glow);
+    flex-shrink: 0;
+}
+
+.send-btn:hover {
+    background: hsl(var(--hue-primary), 85%, 58%);
+    transform: scale(1.05);
+}
+
+.send-btn:active {
+    transform: scale(0.95);
+}
+
+/* File Preview Strip */
+.file-preview-strip {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.file-preview-card {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    animation: scaleUp 0.2s ease;
+}
+
+.file-preview-card i {
+    color: var(--color-accent);
+}
+
+.file-preview-card .remove-preview {
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+}
+
+.file-preview-card .remove-preview:hover {
+    color: var(--color-danger);
+}
+
+/* Right Side Panel / Sidebar */
+.sidebar-container {
+    flex: 1.2;
+    background: var(--bg-card);
+    backdrop-filter: var(--backdrop-blur);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    overflow-y: auto;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow-premium);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: hsla(var(--hue-primary), 30%, 40%, 0.3);
+}
+
+.flex-grow {
+    flex: 1;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.section-header i {
+    color: var(--color-accent);
+    font-size: 1.1rem;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+}
+
+.card-body {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.card-body.scrollable {
+    overflow-y: auto;
+    max-height: 300px;
+}
+
+.empty-state {
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* Cost Summary styling */
+.cost-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cost-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.cost-value {
+    font-family: var(--font-code);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-success);
+    text-shadow: 0 0 10px hsla(var(--hue-success), 80%, 50%, 0.1);
+}
+
+.cost-details-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 0.75rem 0;
+}
+
+.details-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.details-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.details-list li .item-cost {
+    font-family: var(--font-code);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Execution Timeline Graph */
+.plan-reasoning {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+.plan-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: relative;
+    padding-left: 1rem;
+}
+
+/* Timeline Vertical Line */
+.plan-timeline::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--border-color);
+    z-index: 1;
+}
+
+.timeline-step {
+    display: flex;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 0.4s ease;
+}
+
+.step-node {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-color);
+    margin-top: 5px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--bg-app);
+    outline: 2px solid transparent;
+}
+
+.timeline-step.success .step-node {
+    background: var(--color-success);
+    outline-color: hsla(var(--hue-success), 80%, 50%, 0.2);
+}
+
+.timeline-step.running .step-node {
+    background: var(--color-warning);
+    animation: pulseGlow 1.2s infinite ease-in-out;
+    outline-color: hsla(var(--hue-warning), 90%, 55%, 0.3);
+}
+
+.timeline-step.failed .step-node {
+    background: var(--color-danger);
+    outline-color: hsla(var(--hue-danger), 85%, 60%, 0.3);
+}
+
+.step-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.step-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.step-args {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+/* Extracted preview files styling */
+.preview-file-card {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.preview-file-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+}
+
+.preview-file-header div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.preview-file-header div i {
+    color: var(--color-accent);
+}
+
+.preview-file-body {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    background: var(--bg-card);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    max-height: 120px;
+    overflow-y: auto;
+    font-family: var(--font-code);
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-all;
+    display: none;
+}
+
+.preview-file-card.open .preview-file-body {
+    display: block;
+}
+
+.preview-toggle-icon {
+    font-size: 0.7rem;
+    transition: transform 0.2s ease;
+}
+
+.preview-file-card.open .preview-toggle-icon {
+    transform: rotate(90deg);
+}
+
+/* Live Logs Streaming card */
+.log-message {
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-left: 2px solid var(--color-accent);
+    padding-left: 0.5rem;
+    margin: 0.4rem 0;
+    animation: slideIn 0.2s ease;
+}
+
+.follow-up-card {
+    background: hsla(var(--hue-warning), 90%, 55%, 0.08);
+    border: 1px solid var(--color-warning);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.follow-up-card h4 {
+    font-family: var(--font-heading);
+    color: var(--color-warning);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Markdown formatting in chat response */
+.response-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.response-block h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.25rem;
+    margin-top: 0.5rem;
+    color: var(--color-accent);
+}
+
+.response-block p {
+    margin-bottom: 0.4rem;
+}
+
+.response-block ul {
+    margin-left: 1.25rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.response-block code {
+    font-family: var(--font-code);
+    background: var(--border-color);
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+}
+
+/* Modal overlays */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: opacity 0.25s ease;
+}
+
+.modal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: var(--shadow-premium);
+    animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.modal-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.close-btn:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.form-group input {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--color-accent);
+}
+
+.form-info-box {
+    background: var(--color-accent-glow);
+    border-left: 3px solid var(--color-accent);
+    padding: 0.75rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+}
+
+.form-info-box i {
+    color: var(--color-accent);
+    margin-top: 2px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.primary-btn {
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: var(--font-body);
+    transition: background 0.15s ease;
+}
+
+.primary-btn:hover {
+    background: hsl(var(--hue-primary), 85%, 58%);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes rotatePulse {
+    0% { transform: scale(1); filter: hue-rotate(0deg); }
+    50% { transform: scale(1.05); filter: hue-rotate(45deg); }
+    100% { transform: scale(1); filter: hue-rotate(0deg); }
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 hsla(var(--hue-warning), 90%, 55%, 0.5);
+    }
+    70% {
+        box-shadow: 0 0 0 6px hsla(var(--hue-warning), 90%, 55%, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 hsla(var(--hue-warning), 90%, 55%, 0);
+    }
+}
+
+/* Scrollbar customizations */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}

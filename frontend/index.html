@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherAgent - Multimodal Decision Engine</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Main Chat Area (Left) -->
+        <main class="chat-container">
+            <header class="app-header">
+                <div class="logo-area">
+                    <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+                    <div class="logo-text">
+                        <h1>AetherAgent</h1>
+                        <span>Multimodal Agentic Decision Engine</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="clear-btn" class="icon-btn" title="Clear Chat & Files">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                    <button id="settings-btn" class="icon-btn" title="API Configuration">
+                        <i class="fa-solid fa-sliders"></i>
+                    </button>
+                    <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Message Feed -->
+            <div id="chat-feed" class="chat-feed">
+                <!-- Welcome Message -->
+                <div class="message system-msg">
+                    <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="msg-content">
+                        <h3>Welcome to AetherAgent</h3>
+                        <p>I am an autonomous decision agent that can process multiple inputs simultaneously. Upload images, PDFs, or audio files, write your query, and I will extract the content, draft a plan, and run the required tools to answer you.</p>
+                        <div class="features-grid">
+                            <div class="feature-item"><i class="fa-solid fa-image"></i> Image OCR & Explain</div>
+                            <div class="feature-item"><i class="fa-solid fa-file-pdf"></i> PDF Parse & Search</div>
+                            <div class="feature-item"><i class="fa-solid fa-music"></i> Audio Transcribe & Sum</div>
+                            <div class="feature-item"><i class="fa-solid fa-hashtag"></i> YouTube Transcript</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Controls -->
+            <footer class="chat-controls">
+                <!-- Selected files display panel -->
+                <div id="file-preview-strip" class="file-preview-strip hidden"></div>
+                
+                <form id="chat-form" class="chat-form-container">
+                    <div class="input-wrapper">
+                        <!-- File Upload Button -->
+                        <label for="file-upload" class="file-upload-label" title="Upload files (Images, PDFs, Audio)">
+                            <i class="fa-solid fa-paperclip"></i>
+                            <input type="file" id="file-upload" multiple accept="image/*,application/pdf,audio/*" class="hidden-input">
+                        </label>
+                        <!-- Query text box -->
+                        <textarea id="query-input" placeholder="Ask a question or describe a task..." rows="1"></textarea>
+                    </div>
+                    <!-- Send Button -->
+                    <button type="submit" id="send-btn" class="send-btn" title="Send Request">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+
+        <!-- Right Side Panel for Trace and Meta -->
+        <aside class="sidebar-container">
+            <!-- Token & API Cost Estimator -->
+            <section class="meta-section card">
+                <div class="section-header">
+                    <i class="fa-solid fa-wallet"></i>
+                    <h2>API Cost Estimator</h2>
+                </div>
+                <div class="card-body">
+                    <div class="cost-summary">
+                        <span class="cost-label">Estimated Transaction Cost</span>
+                        <span id="total-cost" class="cost-value">$0.000000</span>
+                    </div>
+                    <div class="cost-details-divider"></div>
+                    <ul id="cost-details-list" class="details-list">
+                        <li class="empty-state">No costs calculated yet. Run a query.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Agent Plan and Tool Call Visualization -->
+            <section class="meta-section card">
+                <div class="section-header">
+                    <i class="fa-solid fa-route"></i>
+                    <h2>Agent Execution Path</h2>
+                </div>
+                <div class="card-body">
+                    <div id="plan-reasoning" class="plan-reasoning hidden"></div>
+                    <!-- Timeline / Graph node representation -->
+                    <div id="plan-timeline" class="plan-timeline">
+                        <div class="empty-state">Waiting for query to trace agent execution steps...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Extracted Text Content Display -->
+            <section class="meta-section card flex-grow">
+                <div class="section-header">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <h2>Extracted Content Preview</h2>
+                </div>
+                <div id="extracted-preview-container" class="card-body scrollable">
+                    <div class="empty-state">No content extracted yet. Upload files.</div>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <!-- API Key Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <header class="modal-header">
+                <h2><i class="fa-solid fa-key"></i> Gemini API Configuration</h2>
+                <button id="close-settings" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <div class="modal-body">
+                <p>This application uses Google Gemini models. You can enter your personal API key below. It will be stored securely in your browser's local storage and sent via request headers.</p>
+                <div class="form-group">
+                    <label for="api-key-input">Gemini API Key</label>
+                    <input type="password" id="api-key-input" placeholder="AIzaSy...">
+                </div>
+                <div class="form-info-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Leave empty if the backend server already has `GEMINI_API_KEY` set in its environment variables.</span>
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button id="save-settings" class="primary-btn">Save Key</button>
+            </footer>
+        </div>
+    </div>
+    
+    <script src="index.js"></script>
+</body>
+</html>

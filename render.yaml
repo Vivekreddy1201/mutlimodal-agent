@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: aetheragent-engine
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+        description: "Google Gemini API Key (Optional if clients supply their own keys)"
+      - key: ENVIRONMENT
+        value: production
