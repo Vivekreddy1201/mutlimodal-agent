@@ -4,7 +4,7 @@ AetherAgent is an autonomous decision-making application built with a FastAPI ba
 
 ## Live Public Deployment
 The application is live and accessible on Render at:
-👉 **[https://aetheragent-engine.onrender.com](https://aetheragent-engine.onrender.com)**
+ **[https://aetheragent-engine.onrender.com](https://aetheragent-engine.onrender.com)**
 
 *(Note: Hosted as a secure Docker container on Render.)*
 
